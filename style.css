@@ -1,19 +1,33 @@
-/* Cabeçalho do projeto Biblioteca Athena */
-/* 
-Aqui guardamos as cores do site em um só lugar. 
-Vantagem: se quiser trocar uma cor, muda só aqui e ela é atualizada em todos os lugares que a usam.
-*/
-/* Variáveis globais de cor */
+/* Cabeçalho e Hero da Biblioteca Athena - Tema Dark & Gold */
+
+/* 1. Variáveis globais de cor (Preto, Vermelho & Dourado) */
 :root {
-    --vermelho-principal: #990000;
-    --vermelho-destaque: #dc2626;
-    --preto-texto: #111827;
-    --cinza-texto: #4b5563;
-    --cor-borda: #e5e7eb;
-    --cor-fundo: #ffffff;
+    /* Fundos em Tons Escuros */
+    --cor-fundo: #080808;           /* Preto profundo para o fundo do site */
+    --fundo-card: #121212;          /* Preto suave para cards e elementos */
+    --fundo-header: #0d0d0d;        /* Fundo do cabeçalho */
+
+    /* Tons de Vermelho */
+    --vermelho-principal: #990000;   /* Vermelho escuro nobre */
+    --vermelho-destaque: #d14747;    /* Vermelho vivo para hovers e detalhes */
+    --vermelho-hover: #990000;       /* Vermelho escuro para interações */
+
+    /* Tons Dourados (Gold) */
+    --dourado-principal: #d4af37;    /* Dourado clássico elegante */
+    --dourado-hover: #f3e5ab;        /* Dourado claro brilhante */
+    --dourado-borda: #4a3b10;        /* Borda dourada sutil escura */
+    --dourado-suave: rgba(212, 175, 55, 0.12); /* Fundo sutil com brilho dourado */
+
+    /* Textos para Leitura no Escuro */
+    --texto-principal: #f5f5f7;     /* Branco suave para excelente leitura */
+    --texto-secundario: #a1a1aa;    /* Cinza claro para descrições */
+    --texto-vermelho: #ff4d4d;      /* Vermelho claro para fontes em destaque */
+
+    /* Bordas e Linhas */
+    --cor-borda: #222222;           /* Borda escura para divisórias */
 }
 
-/* Reset básico */
+/* 2. Reset básico */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -22,17 +36,28 @@ Vantagem: se quiser trocar uma cor, muda só aqui e ela é atualizada em todos o
 
 body {
     font-family: "Inter", sans-serif;
-    color: var(--preto-texto);
+    color: var(--texto-principal);
     background-color: var(--cor-fundo);
 }
 
-/* Estrutura do Cabeçalho */
+/* Ajustes base para Ícones do Google */
+.material-symbols-outlined {
+    font-size: 20px;
+    line-height: 1;
+    display: inline-block;
+    width: 1em;
+    overflow: hidden;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* 3. Estrutura do Cabeçalho */
 .header {
     position: sticky;
     top: 0;
     z-index: 100;
-    background-color: var(--cor-fundo);
-    border-bottom: 1px solid var(--cor-borda);
+    background-color: var(--fundo-header);
+    border-bottom: 1px solid var(--dourado-borda);
 }
 
 .header-inner {
@@ -45,7 +70,7 @@ body {
     gap: 24px;
 }
 
-/* Estilização da Logo */
+/* Estilização da Logo com Vermelho e Dourado */
 .logo {
     display: flex;
     align-items: center;
@@ -61,11 +86,11 @@ body {
 }
 
 .logo h2 {
-    color: var(--vermelho-principal);
+    color: var(--vermelho-destaque);
 }
 
 .logo h2 span {
-    color: var(--vermelho-destaque);
+    color: var(--dourado-principal);
 }
 
 /* Estilização do Menu de Navegação */
@@ -80,7 +105,7 @@ body {
 
 .nav a {
     text-decoration: none;
-    color: var(--cinza-texto);
+    color: var(--texto-secundario);
     font-size: 15px;
     font-weight: 500;
     padding: 6px 0;
@@ -89,10 +114,10 @@ body {
 }
 
 .nav a:hover {
-    color: var(--vermelho-principal);
+    color: var(--dourado-principal);
 }
 
-/* Estilização dos Botões */
+/* Botões do Cabeçalho */
 .actions {
     display: flex;
     align-items: center;
@@ -116,57 +141,248 @@ body {
 
 .btn-entrar {
     background-color: transparent;
-    color: var(--preto-texto);
-    border-color: var(--cor-borda);
+    color: var(--dourado-principal);
+    border-color: var(--dourado-borda);
 }
 
 .btn-entrar:hover {
-    border-color: var(--preto-texto);
-    background-color: #f9fafb;
+    border-color: var(--dourado-principal);
+    color: var(--dourado-hover);
+    background-color: var(--dourado-suave);
 }
 
 .btn-cadastrar {
     background-color: var(--vermelho-principal);
     color: #ffffff;
+    border: 1px solid var(--vermelho-destaque);
 }
 
 .btn-cadastrar:hover {
     background-color: var(--vermelho-destaque);
+    box-shadow: 0 0 12px rgba(255, 45, 45, 0.4);
 }
 
-/* Esconder o botão hambúrguer em telas grandes */
 .hamburguer {
     display: none;
     font-size: 26px;
     background: none;
     border: none;
-    color: var(--preto-texto);
+    color: var(--dourado-principal);
     cursor: pointer;
     padding: 4px 8px;
 }
 
-/* Media Query para telas pequenas (celulares e tablets até 768px) */
+.nav-actions {
+    display: none;
+}
+
+/* 4. ESTRUTURA DO HERO /SEÇÃO PRINCIPAL*/
+
+.hero {
+    background: radial-gradient(circle at 10% 20%, rgba(153, 0, 0, 0.15) 0%, rgba(8, 8, 8, 1) 70%);
+    padding: 64px 0 80px;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+/* Layout em duas colunas usando Grid */
+.hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: 48px;
+}
+
+/* Coluna da Esquerda */
+.hero-etiqueta {
+    display: inline-block;
+    background-color: var(--dourado-suave);
+    color: var(--dourado-principal);
+    border: 1px solid var(--dourado-borda);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.hero-titulo {
+    color: var(--texto-principal);
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.08;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.hero-titulo span {
+    color: var(--dourado-principal);
+    display: block;
+    text-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+}
+
+.hero-descricao {
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--texto-secundario);
+    max-width: 440px;
+    margin-bottom: 32px;
+}
+
+/* Botões do Hero */
+.hero-botoes {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+}
+
+.btn-grande {
+    font-size: 15px;
+    padding: 14px 28px;
+    text-transform: uppercase;
+    gap: 8px;
+}
+
+.btn-primario {
+    background-color: var(--vermelho-principal);
+    color: #ffffff;
+    border: 1px solid var(--vermelho-destaque);
+}
+
+.btn-primario:hover {
+    background-color: var(--vermelho-destaque);
+    box-shadow: 0 0 15px rgba(255, 45, 45, 0.4);
+}
+
+.btn-contorno {
+    background-color: transparent;
+    color: var(--dourado-principal);
+    border: 1.5px solid var(--dourado-principal);
+}
+
+.btn-contorno:hover {
+    background-color: var(--dourado-suave);
+    color: var(--dourado-hover);
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
+}
+
+/* Faixa de Vantagens em Dark & Gold */
+.hero-vantagens {
+    list-style: none;
+    display: flex;
+    background-color: var(--fundo-card);
+    border: 1px solid var(--dourado-borda);
+    border-radius: 10px;
+    padding: 16px 0;
+    max-width: 480px;
+}
+
+.hero-vantagens li {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--texto-secundario);
+}
+
+.hero-vantagens li + li {
+    border-left: 1px solid var(--cor-borda);
+}
+
+.hero-vantagens .material-symbols-outlined {
+    color: var(--vermelho-destaque);
+    font-size: 26px;
+}
+
+.hero-vantagens strong {
+    display: block;
+    color: var(--dourado-principal);
+    font-weight: 600;
+}
+
+/* Coluna da Direita: Imagem Responsiva com Borda Dourada */
+.hero-imagem {
+    width: 100%;
+    height: auto;
+    display: block;
+    background-color: var(--fundo-card);
+    border: 2px solid var(--dourado-principal);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.15), 0 0 40px rgba(153, 0, 0, 0.2);
+}
+
+/* 5. RESPONSIVIDADE /MEDIA QUERY MOBILE */
+
 @media (max-width: 768px) {
-    .header-inner {
-        flex-wrap: wrap; /* Permite que o menu ocupe a linha de baixo ao abrir */
+    .hamburguer {
+        display: block;
     }
 
-    .hamburguer {
-        display: block; /* Mostra o botão hambúrguer no celular */
+    .actions {
+        display: none;
     }
 
     .nav {
-        display: none; /* Esconde o menu por padrão no celular */
+        display: none;
         flex-direction: column;
         width: 100%;
-        padding: 16px 0 8px 0;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--fundo-header);
+        border-bottom: 1px solid var(--dourado-borda);
+        padding: 16px 24px;
         gap: 16px;
-        text-align: center;
-        border-top: 1px solid var(--cor-borda);
     }
 
-    /* Classe ativada via JavaScript */
     .nav.ativo {
-        display: flex; /* Exibe o menu em formato vertical quando clicado */
+        display: flex;
+    }
+
+    .nav-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 8px;
+        border-top: 1px solid var(--cor-borda);
+        padding-top: 16px;
+        width: 100%;
+    }
+
+    .nav-actions .btn {
+        flex: 1;
+    }
+
+    .hero {
+        padding: 40px 0 48px;
+    }
+
+    .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .hero-titulo {
+        font-size: 36px;
+    }
+
+    .hero-vantagens {
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .hero-vantagens li + li {
+        border-left: none;
+        border-top: 1px solid var(--cor-borda);
+        padding-top: 12px;
     }
 }

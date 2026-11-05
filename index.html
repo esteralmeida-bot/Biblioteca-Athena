@@ -10,18 +10,19 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
-    <!-- Link do CSS -->
+    <!-- Ícones do Google (Material Symbols Outlined) -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+    <!-- Link do CSS do projeto -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- <header> é uma tag semântica: ela existe especificamente para marcar o cabeçalho do site.
-    class="header" conecta essa tag com o CSS -->
+
+    <!-- CABEÇALHO / HEADER -->
     <header class="header">
-         <!-- Essa div é só um "envelope" interno, usado para limitar a largura do conteúdo e organizar os itens com Flexbox -->
-        <div class="header-inner">
         <div class="header-inner">
             
-            <!-- Logo -->
+            <!-- Logo com imagem e texto -->
             <a href="#" class="logo">
                 <img src="assets/logoathena.png" alt="Logo da Biblioteca Athena">
                 <h2>Ath<span>ena</span></h2>
@@ -35,21 +36,86 @@
                 <li><a href="#">Gêneros</a></li>
                 <li><a href="#">Avaliações</a></li>
                 <li><a href="#">Contato</a></li>  
+
+                <li class="nav-actions">
+                    <a href="#" class="btn btn-entrar">Entrar</a>
+                    <a href="#" class="btn btn-cadastrar">Cadastrar</a>
+                </li>
             </ul>
 
-            <!-- Botões de ação -->
+            <!-- Botões de ação no desktop -->
             <div class="actions">
                 <a href="#" class="btn btn-entrar">Entrar</a>
                 <a href="#" class="btn btn-cadastrar">Cadastrar</a>
             </div>
 
-            <!-- Botão Hambúrguer para telas pequenas -->
+            <!-- Botão Hambúrguer para mobile -->
             <button class="hamburguer" id="btn-menu" aria-label="Abrir Menu">☰</button>
 
         </div>
     </header>
 
-    <!-- Conexão do arquivo JavaScript -->
+    <!-- CONTEÚDO PRINCIPAL / HERO SECTION -->
+    <main>
+        <!-- Seção Hero identificada com ID -->
+        <section class="hero" id="inicio">
+            <div class="hero-inner">
+
+                <!-- COLUNA DA ESQUERDA: Textos, botões e vantagens -->
+                <div class="hero-texto">
+                    <!-- Etiqueta acima do título com detalhe em dourado -->
+                    <span class="hero-etiqueta">Plataforma Literária Digital</span>
+
+                    <!-- Título principal com palavras destacadas em Vermelho e Dourado -->
+                    <h1 class="hero-titulo">
+                        Sua biblioteca <span>digital</span> premium
+                    </h1>
+
+                    <!-- Parágrafo de descrição -->
+                    <p class="hero-descricao">
+                        Explore milhares de títulos, organize suas leituras favoritas e conecte-se com autores e leitores em uma experiência exclusiva.
+                    </p>
+
+                    <!-- Botões de ação do Hero com suporte ao novo tema -->
+                    <div class="hero-botoes">
+                        <a href="#" class="btn btn-primario btn-grande">Explorar Acervo</a>
+                        <a href="#" class="btn btn-contorno btn-grande">
+                            <span class="material-symbols-outlined">menu_book</span>
+                            Ver Gêneros
+                        </a>
+                    </div>
+
+                    <!-- Lista com as 3 vantagens da plataforma -->
+                    <ul class="hero-vantagens">
+                        <li>
+                            <span class="material-symbols-outlined">auto_stories</span>
+                            <p><strong>Acervo Vivo</strong> +10 mil livros</p>
+                        </li>
+
+                        <li>
+                            <span class="material-symbols-outlined">devices</span>
+                            <p><strong>Multiplataforma</strong> Leia onde quiser</p>
+                        </li>
+
+                        <li>
+                            <span class="material-symbols-outlined">star</span>
+                            <p><strong>Avaliações</strong> Resenhas reais</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- COLUNA DA DIREITA: Imagem ilustrativa do Hero com moldura dourada -->
+                <img 
+                    src="assets\leitura.avif" 
+                    alt="Ilustração de leitores navegando no acervo digital da Biblioteca Athena" 
+                    class="hero-imagem"
+                >
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Arquivo JavaScript -->
     <script src="script.js"></script>
 </body>
 </html>
